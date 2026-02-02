@@ -198,6 +198,12 @@ func readOutboundDncList(ctx context.Context, d *schema.ResourceData, meta inter
 			}
 		}
 
+		if entries := d.Get("entries"); entries != nil {
+			entriesList := entries.([]interface{})
+			resourcedata.SetNillableValue(d, "entries", &entriesList)
+			//_ = d.Set("entries", entriesList)
+		}
+
 		resourcedata.SetNillableValue(d, "name", sdkDncList.Name)
 		resourcedata.SetNillableValue(d, "contact_method", sdkDncList.ContactMethod)
 		resourcedata.SetNillableValue(d, "login_id", sdkDncList.LoginId)
